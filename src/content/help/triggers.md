@@ -18,9 +18,23 @@ A regex trigger engine for any log line. Each trigger fires one or more actions:
 - **Copy to clipboard** — drop matched text straight onto your clipboard, handy for capturing a name or a number to paste elsewhere.
 - **Discord webhook** — post the matched alert straight to a Discord channel via a webhook URL you paste in, for alerts you want your raid or guild to see outside the game.
 
+### Starting from a template
+
+**New Trigger** opens a short picker: a **Text alert** (speak or show a message when a line appears), a **Spell timer** (pick a spell; its timer and fading warning are filled in), a **Mob emote warning** (paste the emote, get a red on-screen warning plus speech), a **Tell or chat alert** (tells, group, guild, raid, OOC, shout or auction, optionally from one person), a **Countdown timer**, **Start blank**, or **Install a pack**. Each one creates the trigger in a click or two, or opens it in the full editor first.
+
+### Plain text or regex
+
+The editor groups its fields into **Basics**, **Actions**, **Timer** and **Advanced**; Timer and Advanced stay folded until they hold something.
+
+Patterns can be typed as **Plain text**: write the line as it appears in your log and it matches anywhere in the line. `{name}` (any word you like) captures whatever text is there, and you can reuse it in the alert, for example `{name} tells you, '{msg}'` with the alert `{name} sent a tell`. `{C}` is your character's name, `{N}` a number, and `{{` `}}` are literal braces. The trigger always stores the regex, so switching to **Regex** shows exactly what will match. A regex that uses real regex features (like `\w+` or alternation) opens in Regex mode and stays there; the editor says why.
+
 ### Multiple patterns & GINA tokens
 
 A single trigger can hold several regex patterns, each with its own on/off toggle, so different log lines that mean the same thing all drive one alert. Patterns understand GINA-style `{c}` (your character name) and `{target}` tokens, so shared community triggers work without rewriting them, and any regex capture group can be substituted into the alert text.
+
+### Group members: {groupmember}
+
+`{groupmember}` matches a player name only when that player is in your group. Built-in **Group Member Died** uses it, so it no longer fires for other deaths. It needs Zeal's live pipe to know your group; without Zeal (or during a log replay) it matches any name.
 
 ### Capturing the target name
 
@@ -84,11 +98,11 @@ Triggers can be scoped to specific characters — handy for class-specific packs
 
 ### Built-in packs
 
-Class packs ship for all 15 classes (Bard, Beastlord, Cleric, Druid, Enchanter, Magician, Monk, Necromancer, Paladin, Ranger, Rogue, Shadowknight, Shaman, Warrior, Wizard). Each bundles the relevant CC-break and cast-failure alerts plus spell timers for the class's core buffs, debuffs, roots, mezzes, charms, and pacify lines — including their Planes of Power upgrades, such as Command of Druzzil, Voice of Quellious, Tranquility, Virtue and Seduction of Saryrn. Ten general packs sit alongside them: General Triggers (incoming tells, deaths, zoning), Caster Alerts, Crit Alerts, Spell Breaks, Group Alerts, Raid Alerts, Raid Event Timers, Tracking, Misc Alerts and Slows.
+Class packs ship for all 15 classes (Bard, Beastlord, Cleric, Druid, Enchanter, Magician, Monk, Necromancer, Paladin, Ranger, Rogue, Shadowknight, Shaman, Warrior, Wizard). Each bundles the relevant CC-break and cast-failure alerts plus spell timers for the class's core buffs, debuffs, roots, mezzes, charms, and pacify lines — including their Planes of Power upgrades, such as Command of Druzzil, Voice of Quellious, Tranquility, Virtue and Seduction of Saryrn. Nine general packs sit alongside them: General Triggers (incoming tells, deaths, zoning), Caster Alerts, Crit Alerts, Spell Breaks, Group Alerts, Raid Alerts, Tracking, Misc Alerts and Slows. Raid packs sit under their own Raid Packs header: Raid: Scripted Event Timers plus one pack per raid era with boss timers, cure alerts and Who cards.
 
-### Raid Event Timers pack
+### Raid: Scripted Event Timers pack
 
-Countdown timers for scripted raid events that run on a server clock: Paffa's waves, Coirnav's final-phase reinforcements, the Plane of Time instance clock, Plane of Air boss despawns, the Emperor and his room curse, Doomshade, Ring of Fear, the Great Divide Ring War, Hollowshade invasions and the Grimling war. Install it from the built-in packs on the Triggers page.
+Countdown timers for scripted raid events that run on a server clock: Paffa's waves, Coirnav's final-phase reinforcements, the Plane of Time instance clock, Plane of Air boss despawns, the Emperor and his room curse, Doomshade, Ring of Fear, the Great Divide Ring War, Hollowshade invasions and the Grimling war. It covers every era and works alongside the era raid packs, which leave these event clocks to it. Install it from the Raid Packs section of the Packs tab.
 
 ### Non-destructive pack updates
 
